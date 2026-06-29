@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section">
+    <h1 class="hero-title">Shorten Your Links<br><span class="gradient-text">Expand Your Reach</span></h1>
+    <p class="hero-subtitle">A premium, fast, and secure URL shortener with analytics and expiration features.</p>
+</div>
+
+<div class="card glass-card">
+    <form id="shorten-form" class="shorten-form">
+        <div class="input-group main-input-group">
+            <i data-lucide="link-2" class="input-icon"></i>
+            <input type="url" id="original-url" class="form-control form-control-lg" placeholder="Paste your long URL here..." required>
+            <button type="submit" class="btn btn-primary btn-lg" id="shorten-btn">
+                <span>Shorten</span>
+                <i data-lucide="arrow-right"></i>
+            </button>
+        </div>
+        
+        <div class="advanced-options-toggle" id="toggle-options">
+            <i data-lucide="settings-2"></i>
+            <span>Advanced Options</span>
+            <i data-lucide="chevron-down" class="chevron"></i>
+        </div>
+
+        <div class="advanced-options" id="advanced-options">
+            <div class="grid-2">
+                <div class="input-group">
+                    <label for="custom-alias">Custom Alias (Optional)</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="edit-3" class="input-icon"></i>
+                        <input type="text" id="custom-alias" class="form-control" placeholder="e.g. my-cool-link">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="expiration-date">Expiration Date (Optional)</label>
+                    <div class="input-wrapper">
+                        <i data-lucide="calendar" class="input-icon"></i>
+                        <input type="datetime-local" id="expiration-date" class="form-control">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="result-container hidden" id="result-container">
+    <div class="card glass-card result-card">
+        <div class="result-header">
+            <h3>Your Shortened URL is Ready!</h3>
+            <button class="btn btn-icon" id="close-result" title="Close">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        
+        <div class="short-url-box">
+            <a href="#" id="result-link" target="_blank" class="short-link"></a>
+            <button class="btn btn-secondary btn-copy" id="copy-btn">
+                <i data-lucide="copy"></i>
+                <span>Copy</span>
+            </button>
+        </div>
+        
+        <div class="stats-preview">
+            <p>Track your link stats at:</p>
+            <a href="#" id="stats-link" target="_blank" class="stats-url"></a>
+        </div>
+    </div>
+</div>
+{% endblock %}

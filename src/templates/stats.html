@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section" style="margin-bottom: 2rem;">
+    <h1 class="hero-title" style="font-size: 2.5rem;">Link <span class="gradient-text">Analytics</span></h1>
+    <p class="hero-subtitle">Real-time statistics for your shortened URL</p>
+</div>
+
+<div class="card glass-card" style="text-align: center;">
+    
+    <div class="stats-overview" style="display: flex; flex-direction: column; align-items: center; gap: 2rem;">
+        
+        <!-- Big Number for Clicks -->
+        <div class="stat-box" style="margin-top: 1rem;">
+            <div style="font-size: 5rem; font-weight: 700; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                {{ stats.clicks }}
+            </div>
+            <p style="color: var(--text-muted); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px;">Total Clicks</p>
+        </div>
+
+        <div style="width: 100%; height: 1px; background: var(--border);"></div>
+
+        <!-- Details Grid -->
+        <div class="grid-2" style="width: 100%; text-align: left;">
+            <div class="input-group">
+                <label>Short URL</label>
+                <a href="/{{ stats.short_id }}" target="_blank" class="short-link" style="display: inline-block; margin-top: 0.5rem; font-size: 1.1rem;">
+                    {{ base_url }}{{ stats.short_id }}
+                </a>
+            </div>
+            <div class="input-group">
+                <label>Status</label>
+                <div style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    {% if stats.is_active %}
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #10b981; box-shadow: 0 0 10px #10b981;"></div>
+                        <span style="font-size: 1.1rem; color: #10b981;">Active</span>
+                    {% else %}
+                        <div style="width: 12px; height: 12px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 10px #ef4444;"></div>
+                        <span style="font-size: 1.1rem; color: #ef4444;">Expired / Inactive</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Created On</label>
+                <div style="margin-top: 0.5rem; font-size: 1.1rem; color: var(--text-main);">
+                    {{ stats.created_at.strftime('%B %d, %Y - %H:%M UTC') }}
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Expires On</label>
+                <div style="margin-top: 0.5rem; font-size: 1.1rem; color: var(--text-main);">
+                    {% if stats.expires_at %}
+                        {{ stats.expires_at.strftime('%B %d, %Y - %H:%M UTC') }}
+                    {% else %}
+                        <span style="color: var(--text-muted);">Never expires</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <div style="margin-top: 3rem;">
+        <a href="/" class="btn btn-secondary">
+            <i data-lucide="arrow-left"></i>
+            <span>Shorten Another Link</span>
+        </a>
+    </div>
+</div>
+{% endblock %}
